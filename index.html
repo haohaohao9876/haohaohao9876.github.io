@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>国家资源安全 - 看不见的生命线</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#00f0ff',
+                        secondary: '#7928ca',
+                        dark: '#0a0e17',
+                        darker: '#050709',
+                        light: '#e0f7ff',
+                        success: '#00e676',
+                        warning: '#ffc107',
+                        danger: '#ff4081',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'fade-in': 'fadeIn 0.8s ease forwards',
+                        'slide-up': 'slideUp 0.6s ease forwards',
+                        'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 0 10px currentColor' },
+                            '50%': { boxShadow: '0 0 25px currentColor' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .glass {
+                background: rgba(255, 255, 255, 0.05);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            .glow {
+                box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+            }
+            .glow-hover:hover {
+                box-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+            }
+            .bg-noise {
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' viewBox='0 0 4 4'%3E%3Crect width='4' height='4' fill='%230a0e17'/%3E%3Crect x='0' y='0' width='1' height='1' fill='%23121a29'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%23121a29'/%3E%3C/svg%3E");
+            }
+            .text-gradient {
+                background: linear-gradient(90deg, #00f0ff, #7928ca);
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+            }
+            .nav-active {
+                border-left: 2px solid #00f0ff;
+                color: #00f0ff;
+            }
+            .slider::-webkit-slider-thumb {
+                -webkit-appearance: none;
+                appearance: none;
+                width: 24px;
+                height: 24px;
+                border-radius: 50%;
+                background: #00f0ff;
+                cursor: pointer;
+                box-shadow: 0 0 10px rgba(0, 240, 255, 0.8);
+                transition: all 0.2s ease;
+            }
+            .slider::-webkit-slider-thumb:hover {
+                transform: scale(1.2);
+                box-shadow: 0 0 15px rgba(0, 240, 255, 1);
+            }
+            .slider::-moz-range-thumb {
+                width: 24px;
+                height: 24px;
+                border-radius: 50%;
+                background: #00f0ff;
+                cursor: pointer;
+                border: none;
+                box-shadow: 0 0 10px rgba(0, 240, 255, 0.8);
+                transition: all 0.2s ease;
+            }
+            .slider::-moz-range-thumb:hover {
+                transform: scale(1.2);
+                box-shadow: 0 0 15px rgba(0, 240, 255, 1);
+            }
+            .risk-light {
+                transition: all 0.3s ease;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-darker to-dark bg-noise text-white font-sans min-h-screen overflow-x-hidden">
+    <div id="app" class="relative">
+        <!-- 第一页：首页 -->
+        <section id="page1" class="min-h-screen flex flex-col items-center justify-center px-4 relative">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(0,240,255,0.05),transparent_70%)]"></div>
+            <div class="animate-fade-in max-w-4xl w-full text-center space-y-12 z-10">
+                <h1 class="text-[clamp(2.5rem,6vw,5rem)] font-bold text-gradient leading-tight">国家资源安全</h1>
+                <p class="text-[clamp(1.2rem,3vw,1.8rem)] text-light/80 max-w-3xl mx-auto">看不见的“生命线”</p>
+                <p class="text-light/70 max-w-2xl mx-auto">资源安全是指国家能够持续、稳定、足量获取所需自然资源，并有效应对风险和威胁的状态。</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-8">
+                    <div class="glass card-hover glow rounded-xl p-6 flex flex-col items-center">
+                        <div class="text-primary text-3xl mb-2"><i class="fa fa-tint"></i></div>
+                        <h3 class="text-xl font-semibold">人均水资源</h3>
+                        <p class="text-2xl font-bold mt-2">世界平均<span id="water" class="text-primary">0</span>/4</p>
+                    </div>
+                    <div class="glass card-hover glow rounded-xl p-6 flex flex-col items-center">
+                        <div class="text-primary text-3xl mb-2"><i class="fa fa-tree"></i></div>
+                        <h3 class="text-xl font-semibold">耕地红线</h3>
+                        <p class="text-2xl font-bold mt-2"><span id="land" class="text-primary">0</span>亿亩</p>
+                    </div>
+                    <div class="glass card-hover glow rounded-xl p-6 flex flex-col items-center">
+                        <div class="text-primary text-3xl mb-2"><i class="fa fa-bolt"></i></div>
+                        <h3 class="text-xl font-semibold">石油对外依存度</h3>
+                        <p class="text-2xl font-bold mt-2"><span id="oil" class="text-primary">0</span>%+</p>
+                    </div>
+                </div>
+                <button id="startBtn" class="bg-primary/10 hover:bg-primary/20 text-primary border border-primary/50 rounded-full px-10 py-4 text-lg font-medium transition-all duration-300 animate-pulse-slow glow-hover">
+                    开始了解 <i class="fa fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- 第二页：主内容（4个模块并列） -->
+        <section id="page2" class="min-h-screen hidden px-4 py-16 relative">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(121,40,202,0.05),transparent_70%)]"></div>
+            <div class="max-w-6xl mx-auto relative z-10">
+                <h2 class="text-[clamp(2rem,4vw,3.5rem)] font-bold text-gradient mb-12 text-center">资源安全知识体系</h2>
+                <!-- 导航菜单（4个并列） -->
+                <div class="flex flex-wrap justify-center gap-4 mb-12">
+                    <button class="nav-btn nav-active px-6 py-3 rounded-lg glass card-hover" data-target="overview">资源安全概述</button>
+                    <button class="nav-btn px-6 py-3 rounded-lg glass card-hover" data-target="data">数据展示</button>
+                    <button class="nav-btn px-6 py-3 rounded-lg glass card-hover" data-target="solution">中国对策</button>
+                    <button class="nav-btn px-6 py-3 rounded-lg glass card-hover" data-target="simulator">资源危机模拟器</button>
+                </div>
+                <!-- 内容区域 -->
+                <div id="content-container" class="glass rounded-2xl p-8 min-h-[400px] glow">
+                    <!-- 1. 资源安全概述 -->
+                    <div id="overview" class="content-section block">
+                        <h3 class="text-2xl font-bold text-primary mb-6">什么是国家资源安全</h3>
+                        <p class="mb-6">国家资源安全，是指一个国家在发展过程中，能够持续、稳定、安全地获取和利用关键资源的能力。</p>
+                        <h4 class="text-xl font-semibold mb-4">资源分类</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                            <div class="glass p-4 rounded-lg card-hover"><i class="fa fa-cutlery text-primary mr-2"></i>粮食资源</div>
+                            <div class="glass p-4 rounded-lg card-hover"><i class="fa fa-tint text-primary mr-2"></i>水资源</div>
+                            <div class="glass p-4 rounded-lg card-hover"><i class="fa fa-bolt text-primary mr-2"></i>能源资源</div>
+                            <div class="glass p-4 rounded-lg card-hover"><i class="fa fa-diamond text-primary mr-2"></i>战略矿产</div>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-4">为什么资源安全很重要</h4>
+                        <ul class="list-disc list-inside space-y-2 mb-6">
+                            <li>没有资源 → 工业停摆、经济崩溃</li>
+                            <li>资源影响国际关系 → 甚至可能引发冲突</li>
+                            <li>资源是国家安全的重要组成部分</li>
+                        </ul>
+                        <p class="font-bold text-primary">总结：谁掌握资源，谁就掌握发展主动权。</p>
+                        <h4 class="text-xl font-semibold mt-8 mb-4">当前面临的挑战</h4>
+                        <ul class="list-disc list-inside space-y-2">
+                            <li>资源禀赋不足：人均占有量低，部分资源对外依存度高</li>
+                            <li>供需矛盾突出：工业化、城镇化持续推进，需求刚性增长</li>
+                            <li>生态环境约束：资源开发与生态保护需平衡</li>
+                            <li>国际局势波动：地缘政治影响供应链稳定</li>
+                            <li>浪费现象仍存：资源利用效率有待提升</li>
+                        </ul>
+                    </div>
+                    <!-- 2. 数据展示 -->
+                    <div id="data" class="content-section hidden">
+                        <h3 class="text-2xl font-bold text-primary mb-6">资源安全数据展示</h3>
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            <div class="glass p-6 rounded-lg">
+                                <h4 class="text-lg font-semibold mb-4">中国能源结构</h4>
+                                <canvas id="energyChart" height="220"></canvas>
+                            </div>
+                            <div class="glass p-6 rounded-lg">
+                                <h4 class="text-lg font-semibold mb-4">关键资源数据</h4>
+                                <ul class="space-y-4">
+                                    <li class="flex justify-between"><span>石油对外依存度</span><span class="text-primary font-bold">70%+</span></li>
+                                    <li class="flex justify-between"><span>人均水资源</span><span class="text-primary font-bold">世界平均1/4</span></li>
+                                    <li class="flex justify-between"><span>煤炭占比</span><span class="text-primary font-bold">56%</span></li>
+                                    <li class="flex justify-between"><span>非化石能源</span><span class="text-primary font-bold">17%</span></li>
+                                </ul>
+                                <p class="mt-4 text-light/70">中国资源压力较大，安全问题突出。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 3. 中国对策 -->
+                    <div id="solution" class="content-section hidden">
+                        <h3 class="text-2xl font-bold text-primary mb-6">中国如何应对</h3>
+                        <h4 class="text-xl font-semibold mb-4">战略层面</h4>
+                        <ul class="list-disc list-inside space-y-2 mb-6">
+                            <li>总体国家安全观（资源安全列入其中）</li>
+                            <li>国家粮食安全战略：以我为主、立足国内、确保产能、适度进口、科技支撑</li>
+                            <li>能源安全新战略："四个革命、一个合作"</li>
+                        </ul>
+                        <h4 class="text-xl font-semibold mb-4">具体行动</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                            <div class="glass p-4 rounded-lg"><i class="fa fa-tint text-primary mr-2"></i>水资源：节水行动、南水北调</div>
+                            <div class="glass p-4 rounded-lg"><i class="fa fa-bolt text-primary mr-2"></i>能源：风光基地、新型储能</div>
+                            <div class="glass p-4 rounded-lg"><i class="fa fa-cutlery text-primary mr-2"></i>粮食：高标准农田、种业振兴</div>
+                            <div class="glass p-4 rounded-lg"><i class="fa fa-diamond text-primary mr-2"></i>矿产：找矿突破、战略目录</div>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-4">我们能做什么</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                            <div class="glass p-3 rounded-lg flex items-center"><i class="fa fa-tint text-primary mr-2"></i>一水多用</div>
+                            <div class="glass p-3 rounded-lg flex items-center"><i class="fa fa-lightbulb-o text-primary mr-2"></i>随手关灯</div>
+                            <div class="glass p-3 rounded-lg flex items-center"><i class="fa fa-cutlery text-primary mr-2"></i>光盘行动</div>
+                            <div class="glass p-3 rounded-lg flex items-center"><i class="fa fa-recycle text-primary mr-2"></i>垃圾分类</div>
+                            <div class="glass p-3 rounded-lg flex items-center"><i class="fa fa-bicycle text-primary mr-2"></i>绿色出行</div>
+                            <div class="glass p-3 rounded-lg flex items-center"><i class="fa fa-ban text-primary mr-2"></i>减少一次性用品</div>
+                        </div>
+                        <p class="mt-6 font-bold text-primary">每一个微小的节约，都是国家资源安全的一块基石。</p>
+                    </div>
+                    <!-- 4. 资源危机模拟器（新增） -->
+                    <div id="simulator" class="content-section hidden">
+                        <h3 class="text-2xl font-bold text-primary mb-6">资源危机模拟器</h3>
+                        <p class="mb-6">拖动滑块调节资源参数，实时观察国家经济与社会风险变化。</p>
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                            <div class="glass p-6 rounded-lg">
+                                <h3 class="text-xl font-semibold text-primary mb-4 flex items-center">
+                                    <i class="fa fa-bolt mr-2"></i>石油进口减少
+                                </h3>
+                                <input type="range" min="0" max="100" value="0" class="slider w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer" id="oilImportSlider2">
+                                <div class="flex justify-between mt-2 text-sm text-light/70">
+                                    <span>0%</span><span id="oilImportValue2" class="text-lg font-bold text-primary">0%</span><span>100%</span>
+                                </div>
+                            </div>
+                            <div class="glass p-6 rounded-lg">
+                                <h3 class="text-xl font-semibold text-primary mb-4 flex items-center">
+                                    <i class="fa fa-sun-o mr-2"></i>气候变化加剧
+                                </h3>
+                                <input type="range" min="0" max="100" value="0" class="slider w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer" id="climateSlider2">
+                                <div class="flex justify-between mt-2 text-sm text-light/70">
+                                    <span>0%</span><span id="climateValue2" class="text-lg font-bold text-primary">0%</span><span>100%</span>
+                                </div>
+                            </div>
+                            <div class="glass p-6 rounded-lg">
+                                <h3 class="text-xl font-semibold text-primary mb-4 flex items-center">
+                                    <i class="fa fa-cutlery mr-2"></i>粮食产量下降
+                                </h3>
+                                <input type="range" min="0" max="100" value="0" class="slider w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer" id="foodSlider2">
+                                <div class="flex justify-between mt-2 text-sm text-light/70">
+                                    <span>0%</span><span id="foodValue2" class="text-lg font-bold text-primary">0%</span><span>100%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-4">
+                            <div class="glass p-6 rounded-lg text-center">
+                                <h4 class="text-lg font-semibold mb-2">GDP影响</h4>
+                                <p id="gdpValue2" class="text-3xl font-bold text-success">0.0%</p>
+                            </div>
+                            <div class="glass p-6 rounded-lg text-center">
+                                <h4 class="text-lg font-semibold mb-2">能源缺口</h4>
+                                <p id="energyGapValue2" class="text-3xl font-bold text-success">0.0%</p>
+                            </div>
+                            <div class="glass p-6 rounded-lg text-center">
+                                <h4 class="text-lg font-semibold mb-2">社会风险</h4>
+                                <div id="riskLight2" class="w-12 h-12 rounded-full mx-auto risk-light bg-success"></div>
+                                <p id="riskText2" class="text-lg font-bold mt-2 text-success">安全</p>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <button id="resetSimulatorBtn2" class="bg-primary/10 hover:bg-primary/20 text-primary border border-primary/50 rounded-full px-8 py-3 text-lg font-medium transition-all duration-300 glow-hover">
+                                <i class="fa fa-refresh mr-2"></i>重置模拟器
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- 进入测试按钮 -->
+                <div class="text-center mt-12">
+                    <button id="toTestBtn" class="bg-primary/10 hover:bg-primary/20 text-primary border border-primary/50 rounded-full px-10 py-4 text-lg font-medium transition-all duration-300 glow-hover">
+                        进入测试互动 <i class="fa fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第三页：测试互动 -->
+        <section id="page3" class="min-h-screen hidden px-4 py-16 relative">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(0,240,255,0.05),transparent_70%)]"></div>
+            <div class="max-w-4xl mx-auto relative z-10">
+                <h2 class="text-[clamp(2rem,4vw,3.5rem)] font-bold text-gradient mb-12 text-center">测试互动环节</h2>
+                <div class="glass rounded-2xl p-8 glow">
+                    <div class="space-y-8">
+                        <div class="p-6 rounded-lg bg-dark/50">
+                            <h3 class="text-xl font-semibold mb-4">1. 我国石油主要依赖进口吗？</h3>
+                            <button class="answer-btn bg-primary/10 hover:bg-primary/20 text-primary px-6 py-2 rounded mr-4" data-correct="true">是</button>
+                            <button class="answer-btn bg-primary/10 hover:bg-primary/20 text-primary px-6 py-2 rounded">否</button>
+                        </div>
+                        <div class="p-6 rounded-lg bg-dark/50">
+                            <h3 class="text-xl font-semibold mb-4">2. 稀土属于哪类资源？</h3>
+                            <button class="answer-btn bg-primary/10 hover:bg-primary/20 text-primary px-6 py-2 rounded mr-4">能源资源</button>
+                            <button class="answer-btn bg-primary/10 hover:bg-primary/20 text-primary px-6 py-2 rounded" data-correct="true">战略资源</button>
+                            <button class="answer-btn bg-primary/10 hover:bg-primary/20 text-primary px-6 py-2 rounded">水资源</button>
+                        </div>
+                        <div class="p-6 rounded-lg bg-dark/50">
+                            <h3 class="text-xl font-semibold mb-4">3. 我国粮食自给率目前大约是多少？</h3>
+                            <button class="answer-btn bg-primary/10 hover:bg-primary/20 text-primary px-6 py-2 rounded mr-4">65%</button>
+                            <button class="answer-btn bg-primary/10 hover:bg-primary/20 text-primary px-6 py-2 rounded mr-4">80%</button>
+                            <button class="answer-btn bg-primary/10 hover:bg-primary/20 text-primary px-6 py-2 rounded" data-correct="true">95%以上</button>
+                        </div>
+                    </div>
+                    <div class="mt-12 text-center">
+                        <h3 class="text-2xl font-bold text-primary mb-4">结语</h3>
+                        <p class="text-light/80 text-lg">从一滴水、一粒粮到一吨能源，资源连接着国家发展与人民生活。维护国家资源安全，是实现可持续发展的重要基础。</p>
+                    </div>
+                </div>
+                <div class="text-center mt-12">
+                    <button id="backHomeBtn" class="bg-primary/10 hover:bg-primary/20 text-primary border border-primary/50 rounded-full px-10 py-4 text-lg font-medium transition-all duration-300 glow-hover">
+                        <i class="fa fa-home mr-2"></i> 返回首页
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 页脚（含官方链接） -->
+        <footer class="glass py-6 px-4 text-center text-light/60 mt-12">
+            <div class="max-w-6xl mx-auto">
+                <p>参考资料：《国家资源安全报告》、国家统计局、自然资源部、国家能源局</p>
+                <!-- 官方网站链接 -->
+                <div class="flex flex-wrap justify-center gap-3 mt-4 mb-6">
+                    <a href="https://gi.mnr.gov.cn/" target="_blank" class="text-light/70 hover:text-primary transition-all text-sm">
+                        <i class="fa fa-globe mr-1"></i>自然资源部
+                    </a>
+                    <a href="https://www.nea.gov.cn/" target="_blank" class="text-light/70 hover:text-primary transition-all text-sm">
+                        <i class="fa fa-bolt mr-1"></i>国家能源局
+                    </a>
+                    <a href="http://www.stats.gov.cn/" target="_blank" class="text-light/70 hover:text-primary transition-all text-sm">
+                        <i class="fa fa-bar-chart mr-1"></i>国家统计局
+                    </a>
+                    <a href="http://www.moa.gov.cn/" target="_blank" class="text-light/70 hover:text-primary transition-all text-sm">
+                        <i class="fa fa-leaf mr-1"></i>农业农村部
+                    </a>
+                </div>
+                <p class="mt-2">课程信息：国家安全教育课 · 期中科普作业</p>
+                <p class="mt-2 font-bold text-primary">小组成员：李书瑶 巫俊博 罗天浩 王新昀</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // 数字递增动画
+        function animateValue(id, start, end, duration) {
+            let obj = document.getElementById(id);
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = Math.floor(progress * (end - start) + start);
+                if (progress < 1) window.requestAnimationFrame(step);
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // 初始化第二页模拟器
+        function initSimulator2() {
+            const oil = document.getElementById('oilImportSlider2');
+            const climate = document.getElementById('climateSlider2');
+            const food = document.getElementById('foodSlider2');
+            const oV = document.getElementById('oilImportValue2');
+            const cV = document.getElementById('climateValue2');
+            const fV = document.getElementById('foodValue2');
+            const gdp = document.getElementById('gdpValue2');
+            const eg = document.getElementById('energyGapValue2');
+            const rl = document.getElementById('riskLight2');
+            const rt = document.getElementById('riskText2');
+            const reset = document.getElementById('resetSimulatorBtn2');
+
+            function calc() {
+                const o = +oil.value;
+                const c = +climate.value;
+                const f = +food.value;
+                oV.textContent = o+'%';
+                cV.textContent = c+'%';
+                fV.textContent = f+'%';
+
+                const gdpImpact = -(o*0.06 + c*0.02 + f*0.02);
+                const energyGap = o*0.7 + c*0.3;
+                const risk = o*0.4 + c*0.3 + f*0.3;
+
+                gdp.textContent = gdpImpact.toFixed(1)+'%';
+                eg.textContent = energyGap.toFixed(1)+'%';
+
+                if(risk<30){
+                    rl.className='w-12 h-12 rounded-full mx-auto risk-light bg-success';
+                    rt.textContent='安全'; rt.className='text-lg font-bold mt-2 text-success';
+                    gdp.className='text-3xl font-bold text-success';
+                    eg.className='text-3xl font-bold text-success';
+                }else if(risk<60){
+                    rl.className='w-12 h-12 rounded-full mx-auto risk-light bg-warning';
+                    rt.textContent='预警'; rt.className='text-lg font-bold mt-2 text-warning';
+                    gdp.className='text-3xl font-bold text-warning';
+                    eg.className='text-3xl font-bold text-warning';
+                }else{
+                    rl.className='w-12 h-12 rounded-full mx-auto risk-light bg-danger';
+                    rt.textContent='危机'; rt.className='text-lg font-bold mt-2 text-danger';
+                    gdp.className='text-3xl font-bold text-danger';
+                    eg.className='text-3xl font-bold text-danger';
+                }
+            }
+            oil.addEventListener('input',calc);
+            climate.addEventListener('input',calc);
+            food.addEventListener('input',calc);
+            reset.addEventListener('click',()=>{oil.value=0;climate.value=0;food.value=0;calc();});
+            calc();
+        }
+
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 数字动画
+            setTimeout(() => {
+                animateValue("water", 0, 1, 1500);
+                animateValue("land", 0, 18, 1500);
+                animateValue("oil", 0, 70, 1500);
+            }, 500);
+
+            // 能源结构图表
+            const ctx = document.getElementById('energyChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['煤炭', '石油', '天然气', '非化石能源'],
+                    datasets: [{
+                        data: [56, 19, 8, 17],
+                        backgroundColor: ['#00f0ff','#7928ca','#ff4081','#00e676'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { position: 'bottom', labels: { color: '#e0f7ff' } } }
+                }
+            });
+
+            // 页面切换
+            document.getElementById('startBtn').addEventListener('click', () => {
+                document.getElementById('page1').classList.add('hidden');
+                document.getElementById('page2').classList.remove('hidden');
+            });
+            document.getElementById('toTestBtn').addEventListener('click', () => {
+                document.getElementById('page2').classList.add('hidden');
+                document.getElementById('page3').classList.remove('hidden');
+            });
+            document.getElementById('backHomeBtn').addEventListener('click', () => {
+                document.getElementById('page3').classList.add('hidden');
+                document.getElementById('page1').classList.remove('hidden');
+            });
+
+            // 导航切换
+            const navBtns = document.querySelectorAll('.nav-btn');
+            const contentSections = document.querySelectorAll('.content-section');
+            navBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    navBtns.forEach(b => b.classList.remove('nav-active'));
+                    btn.classList.add('nav-active');
+                    const target = btn.dataset.target;
+                    contentSections.forEach(sec => sec.classList.add('hidden'));
+                    document.getElementById(target).classList.remove('hidden');
+                    if(target === 'simulator') setTimeout(initSimulator2, 50);
+                });
+            });
+
+            // 答题交互
+            document.querySelectorAll('.answer-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if(btn.dataset.correct === "true") {
+                        btn.classList.remove('bg-primary/10','text-primary');
+                        btn.classList.add('bg-green-500/20','text-green-400');
+                    } else {
+                        btn.classList.remove('bg-primary/10','text-primary');
+                        btn.classList.add('bg-red-500/20','text-red-400');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
